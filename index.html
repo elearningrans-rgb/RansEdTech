@@ -10,6 +10,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <link rel="apple-touch-icon" href="https://i.postimg.cc/MG30HF30/be-creative.png">
     <link rel="icon" href="https://i.postimg.cc/MG30HF30/be-creative.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0d2647">
     <script>
     /* แสดงข้อผิดพลาดของหน้าเว็บบนจอ (ช่วยหาสาเหตุเมื่อหน้าเว็บไม่ตอบสนอง) */
     window.addEventListener('error', function (e) {
@@ -4948,5 +4950,6 @@ table{width:100%;border-collapse:collapse;page-break-inside:auto}th,td{border:1p
         updateUI = function () { _ui.apply(this, arguments); if (!wzVal('system') && wzStep !== 1) wzSet(1, false); else wzRender(); };
     })();
 </script>
+<script>if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
 </body>
 </html>
