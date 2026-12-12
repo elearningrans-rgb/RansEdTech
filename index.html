@@ -775,6 +775,7 @@
 
             <div id="sec1" class="bg-white p-6 rounded-2xl border border-gray-200 mb-6 shadow-sm">
                 <h3 class="text-lg font-bold text-gray-800 mb-4"><span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full mr-2">1</span>ข้อมูลผู้ประสานงาน</h3>
+                <p class="text-xs text-sky-900 bg-sky-50 border border-sky-200 rounded-lg px-3 py-2 mb-4 leading-relaxed"><i class="fas fa-circle-info mr-1 text-sky-600"></i>ผู้ส่งคำขอ = <b>ประธานวิชา หรือผู้ที่ประธานวิชามอบหมาย</b> (1 คำขอ ใส่ข้อมูลผู้ขอ 1 คน) ไม่ต้องใส่ข้อมูลอาจารย์ทุกคนในรายวิชา</p>
                 <div class="grid grid-cols-1 md:grid-cols-6 gap-4">
                     <div class="md:col-span-2">
                         <label class="field-label" for="fTitle">คำนำหน้า / ตำแหน่ง <span class="req">*</span></label>
@@ -798,6 +799,7 @@
                     <div class="md:col-span-4">
                         <label class="field-label" for="fName">ชื่อ-นามสกุล <span class="req">*</span></label>
                         <input type="text" id="fName" name="name" required class="form-input" placeholder="เช่น มง รักการงาน" autocomplete="name">
+                        <p class="text-xs text-gray-500 mt-1">ชื่อประธานวิชา หรือผู้ได้รับมอบหมาย · ไม่ต้องพิมพ์คำนำหน้า (เลือกจากช่องคำนำหน้าแล้ว)</p>
                     </div>
                     <div class="md:col-span-4">
                         <label class="field-label" for="emailLocalPart">อีเมลมหาวิทยาลัย <span class="req">*</span></label>
@@ -805,6 +807,7 @@
                             <input type="text" id="emailLocalPart" required class="form-input flex-1 border-none bg-transparent rounded-none focus:shadow-none" style="box-shadow:none;" placeholder="เช่น mong.pan" pattern="[^@\s]+" title="กรอกเฉพาะชื่อก่อน @ เท่านั้น เช่น mong.pan">
                             <span class="flex items-center px-3 text-gray-500 text-sm bg-gray-100 select-none whitespace-nowrap">@mahidol.ac.th</span>
                         </div>
+                        <p class="text-xs text-sky-900 bg-sky-50 border border-sky-200 rounded-lg px-3 py-2 mt-2 leading-relaxed"><i class="fas fa-circle-info mr-1 text-sky-600"></i>อีเมลของ<b>ประธานวิชาหรือผู้ได้รับมอบหมาย</b> เพียง 1 อีเมล ใช้สำหรับรับอีเมลยืนยัน/แจ้งผลการดำเนินงาน และใช้เข้าเมนู "ติดตามสถานะ" · พิมพ์เฉพาะส่วนหน้า @ เช่น <b>mong.pan</b></p>
                     </div>
                     <div class="md:col-span-2">
                         <label class="field-label" for="fPhone">เบอร์โทรศัพท์ <span class="req">*</span> <span class="font-normal text-gray-500">(เบอร์ภายใน หรือ เบอร์ที่ติดต่อได้)</span></label>
@@ -876,6 +879,7 @@
                     <select id="courseSelect" name="course" class="form-input border-indigo-400 font-bold text-indigo-800 bg-indigo-50/50">
                         <option value="">-- กรุณารอโหลดข้อมูล... --</option>
                     </select>
+                    <p class="text-xs text-sky-900 bg-sky-50 border border-sky-200 rounded-lg px-3 py-2 mt-2 leading-relaxed"><i class="fas fa-circle-info mr-1 text-sky-600"></i>ไม่พบรายวิชา? ตรวจสอบระดับการศึกษา ปีการศึกษา และภาคเรียนให้ถูกต้องอีกครั้ง หากยังไม่พบ โปรดติดต่อทีม e-Learning</p>
                 </div>
             </div>
 
@@ -886,6 +890,7 @@
                     <label class="block text-sm font-bold text-blue-800 mb-2">ช่องอัปโหลด: ไฟล์ มม.3 <span class="text-red-500">*</span> <br><span class="text-xs text-gray-500 font-normal">รองรับเฉพาะ Word (.doc, .docx) อัปโหลดได้ไม่เกิน 2 ไฟล์</span></label>
                     <input type="file" id="file_tqf" accept=".doc,.docx" multiple class="form-input bg-blue-50/30 cursor-pointer" onchange="validateFiles(this, 'word')">
                     <div id="display_file_tqf" class="flex flex-wrap gap-2 mt-2"></div>
+                    <p class="text-xs text-sky-900 bg-sky-50 border border-sky-200 rounded-lg px-3 py-2 mt-2 leading-relaxed"><i class="fas fa-circle-info mr-1 text-sky-600"></i>มม.3 = รายละเอียดของรายวิชา ใช้ตั้งชื่อ หัวข้อ และโครงสร้างรายวิชาใน Moodle</p>
                 </div>
 
                 <div id="boxUploadStudents" class="hidden-step mb-5 p-5 bg-white border-2 border-purple-200 rounded-xl">
@@ -897,6 +902,7 @@
                     </div>
                     <div id="stuUploadWrap">
                     <label class="block text-sm font-bold text-purple-800 mb-2">ช่องอัปโหลด: รายชื่อนักศึกษา/อาจารย์ <span class="text-red-500">*</span> <br><span class="text-xs text-gray-500 font-normal">รองรับ Word, Excel, PDF อัปโหลดได้ไม่เกิน 2 ไฟล์</span></label>
+                    <p class="text-xs text-sky-900 bg-sky-50 border border-sky-200 rounded-lg px-3 py-2 mb-2 leading-relaxed"><i class="fas fa-circle-info mr-1 text-sky-600"></i>ในไฟล์<b>ต้องมีอีเมลของนักศึกษา/อาจารย์</b> (ใช้เพิ่มรายชื่อเข้า Moodle)</p>
                     <input type="file" id="file_students" accept=".doc,.docx,.pdf,.xls,.xlsx" multiple class="form-input bg-purple-50/30 cursor-pointer" onchange="validateFiles(this, 'all')">
                     <div id="display_file_students" class="flex flex-wrap gap-2 mt-2"></div>
                     </div>
