@@ -5151,12 +5151,13 @@ table{width:100%;border-collapse:collapse;page-break-inside:auto}th,td{border:1p
 .fx-dc{position:absolute;display:block;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}.fx-dc svg{width:100%;height:auto;display:block}
 .fx-off{position:fixed;left:12px;bottom:12px;z-index:61;border:0;border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;background:rgba(15,23,42,.75);color:#fff;cursor:pointer}
 
-.fx-rib{position:relative;overflow:hidden;border-radius:14px;color:#fff;padding:14px 150px 14px 18px;margin:0 0 18px;min-height:62px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(15,23,42,.12)}
-.fx-rib:before{content:"";position:absolute;inset:0;background:radial-gradient(400px 120px at 85% 0,rgba(255,255,255,.18),transparent 70%);pointer-events:none}
+.fx-rib{position:relative;overflow:visible;border-radius:16px;color:#fff;padding:16px 230px 16px 20px;margin:26px auto 18px;max-width:72rem;min-height:62px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(15,23,42,.12)}
+.fx-rib:before{content:"";position:absolute;inset:0;border-radius:16px;background:radial-gradient(400px 120px at 85% 0,rgba(255,255,255,.18),transparent 70%);pointer-events:none}
 .fx-rib b{font-size:1.15rem;font-weight:700;color:#fdba74;position:relative}.fx-rib small{display:block;color:rgba(255,255,255,.8);font-size:.78rem;font-weight:400}
-.fx-rib img{position:absolute;right:10px;bottom:-4px;height:84px;width:auto;animation:fxWob 1.4s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.fx-rib img{position:absolute;right:18px;bottom:-6px;height:128px;width:auto;animation:fxWob 1.4s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
 .fx-rib i.fx-sp{position:absolute;width:12px;height:12px;opacity:.7}.fx-rib i.fx-sp svg{width:100%;height:100%}
-@media (max-width:640px){.fx-rib{padding-right:110px}.fx-rib img{height:64px}}
+@media (max-width:640px){.fx-rib{padding-right:130px;margin:18px 12px 14px}.fx-rib img{height:86px}}
+body.fx-on .lg-card{overflow:visible}body.fx-on .lg-card::before{border-radius:22px 22px 0 0}
 @media (prefers-reduced-motion:reduce){#reqHero>.fx-fly,.fx-fall,.fx-off{display:none!important}}
 @media print{#reqHero>.fx-fly,.fx-fall,.fx-off,.fx-dc,.fx-rib{display:none!important}}
 </style>
@@ -5227,14 +5228,26 @@ table{width:100%;border-collapse:collapse;page-break-inside:auto}th,td{border:1p
         ['tab-track', 'tab-dashboard', 'tab-admin', 'tab-survey'].forEach(id => {
             const c = document.getElementById(id); if (!c || c.querySelector('.fx-rib')) return;
             let sp = ''; for (let i = 0; i < 10; i++) sp += '<i class="fx-sp" style="left:' + (5 + Math.random() * 60) + '%;top:' + (10 + Math.random() * 70) + '%;transform:rotate(' + (Math.random() * 180) + 'deg)">' + t.p[i % t.p.length] + '</i>';
-            c.insertAdjacentHTML('afterbegin', '<div class="fx-rib no-print" aria-hidden="true" style="background:' + t.bg + '">' + sp + '<b>' + t.g + '<small>Smart e-Learning RSON</small></b><img alt="" src="' + t.img + '"></div>');
+            c.insertAdjacentHTML('beforebegin', '<div class="fx-rib no-print" data-tab="' + id + '" aria-hidden="true" style="display:none;background:' + t.bg + '">' + sp + '<b>' + t.g + '<small>Smart e-Learning RSON</small></b><img alt="" src="' + t.img + '"></div>');
         });
+        const ribSync = () => document.querySelectorAll('.fx-rib[data-tab]').forEach(r => { const c = document.getElementById(r.dataset.tab); r.style.display = c && getComputedStyle(c).display !== 'none' ? '' : 'none'; });
+        ribSync();
+        // ของประดับมุมการ์ด (ฟอร์ม / ติดตามสถานะ / หน้าเข้าสู่ระบบ)
+        document.body.classList.add('fx-on');
+        const SC = [t.M[0][0], t.T[0][0], t.X[0][0]];
+        const cardDeco = () => document.querySelectorAll('#sec1,#sec2,#step3,#step4,#step5,#tab-track,.lg-card').forEach((c, i) => {
+            const g = SC[i % 3], wide = g.indexOf('viewBox="0 0 200') > -1;
+            deco(c, [[g, wide ? 'width:190px;right:22px;top:-16px' : 'width:58px;right:22px;top:-24px;transform:rotate(12deg)']]);
+        });
+        cardDeco();
         const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
         // เปลี่ยนหน้า → โปรยของ 4 วินาที (ครั้งแรกของแต่ละหน้า)
         const seen = { request: 1 };
         if (!reduce && typeof window.switchTab === 'function') {
             const orig = window.switchTab;
-            window.switchTab = function (id) { const r = orig.apply(this, arguments); if (!seen[id]) { seen[id] = 1; rain(4000, 7500); } return r; };
+            window.switchTab = function (id) { const r = orig.apply(this, arguments); ribSync(); if (!seen[id]) { seen[id] = 1; rain(4000, 7500); } return r; };
+        } else if (typeof window.switchTab === 'function') {
+            const orig = window.switchTab; window.switchTab = function () { const r = orig.apply(this, arguments); ribSync(); return r; };
         }
         if (reduce) return;
         // ตัวการ์ตูนบินผ่าน 1 รอบ (ขวา → ซ้าย)
