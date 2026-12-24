@@ -5151,7 +5151,7 @@ table{width:100%;border-collapse:collapse;page-break-inside:auto}th,td{border:1p
 .fx-dc{position:absolute;display:block;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}.fx-dc svg{width:100%;height:auto;display:block}
 .fx-off{position:fixed;left:12px;bottom:12px;z-index:61;border:0;border-radius:999px;padding:6px 12px;font:inherit;font-size:12px;background:rgba(15,23,42,.75);color:#fff;cursor:pointer}
 
-.fx-rib{position:relative;overflow:visible;border-radius:16px;color:#fff;padding:16px 230px 16px 20px;margin:26px auto 18px;max-width:72rem;min-height:62px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(15,23,42,.12)}
+.fx-rib{position:relative;overflow:visible;border-radius:16px;color:#fff;padding:16px 230px 16px 20px;margin:26px auto 18px;min-height:62px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(15,23,42,.12)}
 .fx-rib:before{content:"";position:absolute;inset:0;border-radius:16px;background:radial-gradient(400px 120px at 85% 0,rgba(255,255,255,.18),transparent 70%);pointer-events:none}
 .fx-rib b{font-size:1.15rem;font-weight:700;color:#fdba74;position:relative}.fx-rib small{display:block;color:rgba(255,255,255,.8);font-size:.78rem;font-weight:400}
 .fx-rib img{position:absolute;right:18px;bottom:-6px;height:128px;width:auto;animation:fxWob 1.4s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
@@ -5230,7 +5230,9 @@ body.fx-on .lg-card{overflow:visible}body.fx-on .lg-card::before{border-radius:2
             let sp = ''; for (let i = 0; i < 10; i++) sp += '<i class="fx-sp" style="left:' + (5 + Math.random() * 60) + '%;top:' + (10 + Math.random() * 70) + '%;transform:rotate(' + (Math.random() * 180) + 'deg)">' + t.p[i % t.p.length] + '</i>';
             c.insertAdjacentHTML('beforebegin', '<div class="fx-rib no-print" data-tab="' + id + '" aria-hidden="true" style="display:none;background:' + t.bg + '">' + sp + '<b>' + t.g + '<small>Smart e-Learning RSON</small></b><img alt="" src="' + t.img + '"></div>');
         });
-        const ribSync = () => document.querySelectorAll('.fx-rib[data-tab]').forEach(r => { const c = document.getElementById(r.dataset.tab); r.style.display = c && getComputedStyle(c).display !== 'none' ? '' : 'none'; });
+        const ribSync = () => document.querySelectorAll('.fx-rib[data-tab]').forEach(r => { const c = document.getElementById(r.dataset.tab), on = c && getComputedStyle(c).display !== 'none'; r.style.display = on ? '' : 'none'; if (on) r.style.maxWidth = c.getBoundingClientRect().width + 'px'; });
+        window.addEventListener('resize', ribSync);
+        if (window.ResizeObserver) { const ro = new ResizeObserver(ribSync); ['tab-track', 'tab-dashboard', 'tab-admin', 'tab-survey'].forEach(id => { const c = document.getElementById(id); if (c) ro.observe(c); }); }
         ribSync();
         // ของประดับมุมการ์ด (ฟอร์ม / ติดตามสถานะ / หน้าเข้าสู่ระบบ)
         document.body.classList.add('fx-on');
